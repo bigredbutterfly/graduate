@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ComplainMapper">
+
+    <sql id="Base_Column_List">
+        id,user_id,goal_id,question,content,status,replay,com_finally,what_question
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.Complain">
+        select
+        <include refid="Base_Column_List" />
+        from complain
+        <where>
+            <if test="id != null"> and id= #{id}</if>
+            <if test="userId != null"> and user_id = #{userId}</if>
+            <if test="goalId != null"> and goal_id = #{goalId}</if>
+            <if test="status != null"> and status = #{status}</if>
+            <if test="comFinally != null"> and com_finally = #{comFinally}</if>
+            <if test="whatQuestion != null"> and what_question = #{whatQuestion}</if>
+        </where>
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Complain">
+        select
+        <include refid="Base_Column_List" />
+        from complain
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from complain
+        where  id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Complain" useGeneratedKeys="true">
+        insert into complain
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="goalId != null">goal_id,</if>
+            <if test="question != null">question,</if>
+            <if test="content != null">content,</if>
+            <if test="status != null">status,</if>
+            <if test="replay != null">replay,</if>
+            <if test="comFinally != null">com_finally,</if>
+            <if test="whatQuestion != null">what_question,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="goalId != null">#{goalId},</if>
+            <if test="question != null">#{question},</if>
+            <if test="content != null">#{content},</if>
+            <if test="status != null">#{status},</if>
+            <if test="replay != null">#{replay},</if>
+            <if test="comFinally != null">#{comFinally},</if>
+            <if test="whatQuestion != null">#{whatQuestion},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Complain">
+        update complain
+        <set>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="replay != null">
+                replay = #{replay},
+            </if>
+            <if test="comFinally != null">
+                com_finally = #{comFinally},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

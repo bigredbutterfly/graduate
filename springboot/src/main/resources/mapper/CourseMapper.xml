@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CourseMapper">
+
+    <sql id="Base_Column_List">
+        id,code,name,photo,credit,content,tea_id
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.Course">
+        select course.*
+        ,user.name as teaName
+        from course
+        left join user on course.tea_id = user.id
+        <where>
+            <if test="id != null">and course.id = #{id}</if>
+            <if test="code != null">and course.code = #{code}</if>
+            <if test="name != null">and course.name = #{name}</if>
+            <if test="photo != null">and course.photo = #{photo}</if>
+            <if test="credit != null">and course.credit = #{credit}</if>
+            <if test="content != null">and course.content = #{content}</if>
+            <if test="teaId != null">and course.tea_id = #{teaId}</if>
+        </where>
+        order by course.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Course">
+        select course.*
+          ,user.name as teaName
+        from course
+        left join user on course.tea_id = user.id
+        where course.id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete
+        from course
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Course" useGeneratedKeys="true">
+        insert into course
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="code != null">code,</if>
+            <if test="name != null">name,</if>
+            <if test="photo != null">photo,</if>
+            <if test="credit != null">credit,</if>
+            <if test="content != null">content,</if>
+            <if test="teaId != null">tea_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="code != null">#{code},</if>
+            <if test="name != null">#{name},</if>
+            <if test="photo != null">#{photo},</if>
+            <if test="credit != null">#{credit},</if>
+            <if test="content != null">#{content},</if>
+            <if test="teaId != null">#{teaId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Course">
+        update course
+        <set>
+            <if test="code != null">
+                code = #{code},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="photo != null">
+                photo = #{photo},
+            </if>
+            <if test="credit != null">
+                credit = #{credit},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="teaId != null">
+                tea_id = #{teaId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectByPlanId" resultType="com.example.entity.Course">
+        SELECT c.*, pc.type
+        FROM plan_course pc
+                 LEFT JOIN course c ON pc.course_id = c.id
+        WHERE pc.plan_id = #{planId}
+    </select>
+
+    <select id="selectFinishedCourses" resultType="com.example.entity.Course">
+        SELECT c.*
+        FROM course c
+                 INNER JOIN schedule s ON c.id = s.course_id
+        WHERE s.user_id = #{userId}
+          AND s.status = '结束'
+    </select>
+
+    <select id="selectUnfinishedCourses" resultType="com.example.entity.Course">
+        SELECT c.*, pc.type
+        FROM plan_course pc
+                 INNER JOIN course c ON pc.course_id = c.id
+        WHERE pc.plan_id = #{planId}
+          AND c.id NOT IN (
+            SELECT course_id
+            FROM schedule
+            WHERE user_id = #{id} AND status = '结束'
+        )
+    </select>
+
+</mapper>

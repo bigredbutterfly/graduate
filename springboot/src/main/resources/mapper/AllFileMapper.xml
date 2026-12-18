@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AllFileMapper">
+
+    <sql id="Base_Column_List">
+        id,tea_id,name,type,format,url,time,status,content
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.AllFile">
+        select all_file.*
+        ,user.name as teaName
+        from all_file
+        left join user on all_file.tea_id = user.id
+        <where>
+            <if test="id != null">and all_file.id = #{id}</if>
+            <if test="teaId != null">and all_file.tea_id = #{teaId}</if>
+            <if test="name != null">and all_file.name = #{name}</if>
+            <if test="type != null">and all_file.type = #{type}</if>
+            <if test="format != null">and all_file.format = #{format}</if>
+            <if test="url != null">and all_file.url = #{url}</if>
+            <if test="time != null">and all_file.time = #{time}</if>
+            <if test="status != null">and all_file.status = #{status}</if>
+            <if test="content != null">and all_file.content = #{content}</if>
+        </where>
+        order by all_file.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.AllFile">
+        select all_file.*
+          ,user.name as teaName
+        from all_file
+        left join user on all_file.tea_id = user.id
+        where all_file.id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete
+        from all_file
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.AllFile" useGeneratedKeys="true">
+        insert into all_file
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="teaId != null">tea_id,</if>
+            <if test="name != null">name,</if>
+            <if test="type != null">type,</if>
+            <if test="format != null">format,</if>
+            <if test="url != null">url,</if>
+            <if test="time != null">time,</if>
+            <if test="status != null">status,</if>
+            <if test="content != null">content,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="teaId != null">#{teaId},</if>
+            <if test="name != null">#{name},</if>
+            <if test="type != null">#{type},</if>
+            <if test="format != null">#{format},</if>
+            <if test="url != null">#{url},</if>
+            <if test="time != null">#{time},</if>
+            <if test="status != null">#{status},</if>
+            <if test="content != null">#{content},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.AllFile">
+        update all_file
+        <set>
+            <if test="teaId != null">
+                tea_id = #{teaId},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="type != null">
+                type = #{type},
+            </if>
+            <if test="format != null">
+                format = #{format},
+            </if>
+            <if test="url != null">
+                url = #{url},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.PlanCourseMapper">
+
+    <sql id="Base_Column_List">
+        id,plan_id,course_id,type
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.PlanCourse">
+        select plan_course.*
+        ,plan.name as planName
+        ,course.name as courseName
+        ,course.code as courseCode
+        from plan_course
+        left join plan on plan_course.plan_id = plan.id
+        left join course on plan_course.course_id = course.id
+        <where>
+            <if test="id != null">and plan_course.id = #{id}</if>
+            <if test="planId != null">and plan_course.plan_id = #{planId}</if>
+            <if test="courseId != null">and plan_course.course_id = #{courseId}</if>
+            <if test="type != null">and plan_course.type = #{type}</if>
+        </where>
+        order by plan_course.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.PlanCourse">
+        select plan_course.*
+          ,plan.name as planName
+          ,course.name as courseName
+        from plan_course
+        left join plan on plan_course.plan_id = plan.id
+        left join course on plan_course.course_id = course.id
+        where plan_course.id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete
+        from plan_course
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.PlanCourse" useGeneratedKeys="true">
+        insert into plan_course
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="planId != null">plan_id,</if>
+            <if test="courseId != null">course_id,</if>
+            <if test="type != null">type,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="planId != null">#{planId},</if>
+            <if test="courseId != null">#{courseId},</if>
+            <if test="type != null">#{type},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.PlanCourse">
+        update plan_course
+        <set>
+            <if test="planId != null">
+                plan_id = #{planId},
+            </if>
+            <if test="courseId != null">
+                course_id = #{courseId},
+            </if>
+            <if test="type != null">
+                type = #{type},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

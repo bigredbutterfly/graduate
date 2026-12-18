@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ScheduleMapper">
+
+    <sql id="Base_Column_List">
+        id,course_id,term,slot,status,tea_id,user_id,score,week
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.Schedule">
+        select
+        schedule.*,
+        course.name as courseName,
+        t.name as teaName,
+        u.name as userName
+        from schedule
+        left join course on schedule.course_id = course.id
+        left join user t on schedule.tea_id = t.id
+        left join user u on schedule.user_id = u.id
+        <where>
+            <if test="id != null">and schedule.id = #{id}</if>
+            <if test="courseId != null">and schedule.course_id = #{courseId}</if>
+            <if test="term != null">and schedule.term = #{term}</if>
+            <if test="slot != null">and schedule.slot = #{slot}</if>
+            <if test="status != null">and schedule.status = #{status}</if>
+            <if test="teaId != null">and schedule.tea_id = #{teaId}</if>
+            <if test="userId != null">and schedule.user_id = #{userId}</if>
+            <if test="score != null">and schedule.score = #{score}</if>
+            <if test="week != null">and schedule.week = #{week}</if>
+        </where>
+
+        order by schedule.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Schedule">
+        select
+            schedule.*,
+            course.name as courseName,
+            t.name as teaName,
+            u.name as userName
+        from schedule
+                 left join course on schedule.course_id = course.id
+                 left join user t on schedule.tea_id = t.id
+                 left join user u on schedule.user_id = u.id
+        where schedule.id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete
+        from schedule
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Schedule" useGeneratedKeys="true">
+        insert into schedule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">course_id,</if>
+            <if test="term != null">term,</if>
+            <if test="slot != null">slot,</if>
+            <if test="status != null">status,</if>
+            <if test="teaId != null">tea_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="score != null">score,</if>
+            <if test="week != null">week,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="courseId != null">#{courseId},</if>
+            <if test="term != null">#{term},</if>
+            <if test="slot != null">#{slot},</if>
+            <if test="status != null">#{status},</if>
+            <if test="teaId != null">#{teaId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="score != null">#{score},</if>
+            <if test="week != null">#{week},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Schedule">
+        update schedule
+        <set>
+            <if test="courseId != null">
+                course_id = #{courseId},
+            </if>
+            <if test="term != null">
+                term = #{term},
+            </if>
+            <if test="slot != null">
+                slot = #{slot},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="teaId != null">
+                tea_id = #{teaId},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="score != null">
+                score = #{score},
+            </if>
+            <if test="week != null">
+                week = #{week},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="checkStudentConflict" resultType="java.lang.Integer">
+        SELECT count(id) FROM schedule
+        WHERE user_id = #{userId}
+        AND term = #{term}
+        AND week = #{week}
+        AND slot = #{slot}
+        <if test="id != null">
+            AND id != #{id} </if>
+    </select>
+
+    <select id="checkTeacherConflict" resultType="java.lang.Integer">
+        SELECT count(id) FROM schedule
+        WHERE tea_id = #{teaId}
+        AND term = #{term}
+        AND week = #{week}
+        AND slot = #{slot}
+        <if test="id != null">
+            AND id != #{id} </if>
+    </select>
+
+</mapper>

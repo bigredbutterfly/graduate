@@ -1,0 +1,173 @@
+.manager-container {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== 头部 ===== */
+.manager-header {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    background: linear-gradient(90deg, #34495e, #4b79a1); /* 深灰蓝渐变 */
+    color: #fff;
+    padding: 0 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+.manager-header-left {
+    display: flex;
+    align-items: center;
+    width: 320px;
+}
+.manager-header-left img {
+    width: 36px;
+    height: 36px;
+}
+.manager-header-left .title {
+    margin-left: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* 面包屑 */
+.manager-header-center {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+.el-breadcrumb {
+    margin-left: 10px;
+}
+.el-breadcrumb__inner {
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 500;
+}
+.el-breadcrumb__separator {
+    color: rgba(255,255,255,0.6) !important;
+}
+
+/* 右侧头像 */
+.manager-header-right {
+    width: 200px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+.manager-header-right .avatar {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 500;
+}
+.manager-header-right .avatar img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    margin-right: 8px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 6px rgb(255, 255, 255);
+}
+
+/* ===== 主体布局 ===== */
+.manager-main {
+    flex: 1;
+    display: flex;
+}
+
+/* 侧边栏 */
+.manager-main-left {
+    width: 220px;
+    min-height: calc(100vh - 60px);
+    background-color: #ffffff;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+}
+
+/* 右侧内容 */
+.manager-main-right {
+    flex: 1;
+    width: 0;
+    padding: 15px;
+}
+
+/* ===== 菜单优化 ===== */
+.el-menu {
+    width: 200px;
+    height: 100%;
+    background-color: #fff;
+    border-right: none;
+}
+.el-submenu__title,
+.el-menu-item {
+    color: #666;
+    height: 50px;
+    line-height: 50px;
+    font-weight: 500;
+    border-radius: 6px;
+    margin: 4px 8px;
+    transition: all .2s;
+    background-color: #fff !important;
+}
+.el-menu-item.is-active {
+    background-color: #4b79a1 !important;
+    color: #fff !important;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-right: 3px solid #006eff;
+}
+.el-submenu__title:hover,
+.el-menu-item:hover {
+    background-color: #e6f1ff !important;
+    color: #006eff !important;
+}
+.el-menu--inline .el-menu-item {
+    padding-left: 50px !important;
+}
+.el-submenu__icon-arrow {
+    margin-top: -5px;
+}
+
+/*
+*——————————————————————华丽分割线————————————————————————
+*/
+
+/* 卡片、内容区 */
+.manager-main-right .search,
+.manager-main-right .operation,
+.manager-main-right .table,
+.card {
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px 0 rgba(0,0,0,0.1);
+}
+.manager-main-right .search,
+.manager-main-right .operation {
+    padding: 10px;
+    margin-top: 5px;
+}
+.manager-main-right .table {
+    margin-top: 5px;
+    padding: 15px 10px;
+    box-shadow: 0 2px 12px 0 rgba(0,0,0,0.1);
+}
+.manager-main-right .table .pagination {
+    margin-top: 10px;
+}
+.card {
+    padding: 20px;
+}
+
+/* 下拉菜单 */
+.el-dropdown-menu {
+    margin-top: 20px !important;
+}
+
+/* 表格表头 */
+th.el-table__cell {
+    background-color: #d0e4ff !important; /* 稍深一点的商务蓝 */
+    color: #003366 !important;            /* 深蓝文字 */
+}

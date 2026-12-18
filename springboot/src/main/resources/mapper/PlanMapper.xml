@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.PlanMapper">
+
+    <sql id="Base_Column_List">
+        id,name,major,credit,num1,num2,content
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.Plan">
+        select plan.*
+        from plan
+        <where>
+            <if test="id != null">and plan.id = #{id}</if>
+            <if test="name != null">and plan.name = #{name}</if>
+            <if test="major != null">and plan.major = #{major}</if>
+            <if test="credit != null">and plan.credit = #{credit}</if>
+            <if test="num1 != null">and plan.num1 = #{num1}</if>
+            <if test="num2 != null">and plan.num2 = #{num2}</if>
+            <if test="content != null">and plan.content = #{content}</if>
+        </where>
+        order by plan.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Plan">
+        select plan.*
+        from plan
+        where plan.id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete
+        from plan
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Plan" useGeneratedKeys="true">
+        insert into plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="major != null">major,</if>
+            <if test="credit != null">credit,</if>
+            <if test="num1 != null">num1,</if>
+            <if test="num2 != null">num2,</if>
+            <if test="content != null">content,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="major != null">#{major},</if>
+            <if test="credit != null">#{credit},</if>
+            <if test="num1 != null">#{num1},</if>
+            <if test="num2 != null">#{num2},</if>
+            <if test="content != null">#{content},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Plan">
+        update plan
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="major != null">
+                major = #{major},
+            </if>
+            <if test="credit != null">
+                credit = #{credit},
+            </if>
+            <if test="num1 != null">
+                num1 = #{num1},
+            </if>
+            <if test="num2 != null">
+                num2 = #{num2},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

@@ -1,0 +1,44 @@
+﻿# Python
+**/.venv/
+**/venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Model & vector DB
+python/my_embedding/
+python/chroma_v3/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+
+# Node / Vue
+**/node_modules/
+vue/dist/
+npm-debug.log*
+
+# Java / Spring Boot
+**/target/
+*.jar
+*.war
+*.ear
+
+# Runtime uploads & logs
+/files/
+*.log
+logs/
+
+# IDE / OS
+**/.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+ignore.gitignore

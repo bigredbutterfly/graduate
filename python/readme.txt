@@ -1,0 +1,1 @@
+pip install -i https://pypi.tuna.tsinghua.edu.cn/simple fastapi uvicorn pydantic langchain-core langchain-huggingface langchain-openai langchain-chroma langchain-community langchain-text-splitters chromadb huggingface-hub modelscope python-dotenv

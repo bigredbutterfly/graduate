@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.NoticeMapper">
+
+    <sql id="Base_Column_List">
+        id,title,content,time,admin_id
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.Notice">
+        select notice.*
+        ,admin.name as adminName
+        from notice
+        left join admin on notice.admin_id = admin.id
+        <where>
+            <if test="id != null">and notice.id = #{id}</if>
+            <if test="title != null">and notice.title = #{title}</if>
+            <if test="content != null">and notice.content = #{content}</if>
+            <if test="time != null">and notice.time = #{time}</if>
+            <if test="adminId != null">and notice.admin_id = #{adminId}</if>
+        </where>
+        order by notice.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Notice">
+        select notice.*
+          ,admin.name as adminName
+        from notice
+        left join admin on notice.admin_id = admin.id
+        where notice.id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete
+        from notice
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Notice" useGeneratedKeys="true">
+        insert into notice
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null">title,</if>
+            <if test="content != null">content,</if>
+            <if test="time != null">time,</if>
+            <if test="adminId != null">admin_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null">#{title},</if>
+            <if test="content != null">#{content},</if>
+            <if test="time != null">#{time},</if>
+            <if test="adminId != null">#{adminId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Notice">
+        update notice
+        <set>
+            <if test="title != null">
+                title = #{title},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="adminId != null">
+                admin_id = #{adminId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>
